@@ -89,6 +89,56 @@
       <div id="preview"></div>
     </div>
 
+    <!-- Help section - explains regex patterns and features -->
+    <div class="section" id="help-section">
+      <h3>Quick Reference Guide</h3>
+      <div class="help-content">
+        <div class="help-category">
+          <h4>Character Classes</h4>
+          <ul>
+            <li><code>\d</code> - Matches any digit (0-9)</li>
+            <li><code>\D</code> - Matches any non-digit</li>
+            <li><code>\w</code> - Matches any word character (a-z, A-Z, 0-9, _)</li>
+            <li><code>\W</code> - Matches any non-word character</li>
+            <li><code>\s</code> - Matches any whitespace (space, tab, newline)</li>
+            <li><code>\S</code> - Matches any non-whitespace</li>
+          </ul>
+        </div>
+
+        <div class="help-category">
+          <h4>Anchors & Boundaries</h4>
+          <ul>
+            <li><code>^</code> - Start of string (or line in multiline mode)</li>
+            <li><code>$</code> - End of string (or line in multiline mode)</li>
+            <li><code>\b</code> - Word boundary</li>
+            <li><code>\B</code> - Non-word boundary</li>
+          </ul>
+        </div>
+
+        <div class="help-category">
+          <h4>Lookahead & Lookbehind (Zero-width Assertions)</h4>
+          <ul>
+            <li><code>(?=...)</code> - Positive lookahead: matches if ... follows</li>
+            <li><code>(?!...)</code> - Negative lookahead: matches if ... doesn't follow</li>
+            <li><code>(?&lt;=...)</code> - Positive lookbehind: matches if ... precedes</li>
+            <li><code>(?&lt;!...)</code> - Negative lookbehind: matches if ... doesn't precede</li>
+          </ul>
+        </div>
+
+        <div class="help-category">
+          <h4>Quantifiers</h4>
+          <ul>
+            <li><code>*</code> - Matches 0 or more times</li>
+            <li><code>+</code> - Matches 1 or more times</li>
+            <li><code>?</code> - Matches 0 or 1 time</li>
+            <li><code>{n}</code> - Matches exactly n times</li>
+            <li><code>{n,}</code> - Matches n or more times</li>
+            <li><code>{n,m}</code> - Matches between n and m times</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
     <!-- Export section - buttons for exporting/copying regex -->
     <div class="section" id="export-section">
       <button id="export-regex" class="action-button export-button">
@@ -113,21 +163,30 @@
   <!-- Regex keyboard for special character input -->
   <div id="regex-keyboard" class="regex-keyboard" style="display: none;">
     <!-- Special regex character buttons -->
-    <button class="regex-key" data-char="\w">\w</button>
-    <button class="regex-key" data-char="\d">\d</button>
-    <button class="regex-key" data-char="\s">\s</button>
-    <button class="regex-key" data-char="*">*</button>
-    <button class="regex-key" data-char="+">+</button>
-    <button class="regex-key" data-char="?">?</button>
-    <button class="regex-key" data-char="^">^</button>
-    <button class="regex-key" data-char="$">$</button>
-    <button class="regex-key" data-char="(">(</button>
-    <button class="regex-key" data-char=")">)</button>
-    <button class="regex-key" data-char=".">.</button>
-    <button class="regex-key" data-char="|">|</button>
-    <button class="regex-key" data-char="[]">[]</button>
-    <button class="regex-key" data-char="{}">{}</button>
-    <button class="regex-key" data-char="\">\</button>
+    <button class="regex-key" data-char="\w" title="Word character">\w</button>
+    <button class="regex-key" data-char="\W" title="Non-word character">\W</button>
+    <button class="regex-key" data-char="\d" title="Digit">\d</button>
+    <button class="regex-key" data-char="\D" title="Non-digit">\D</button>
+    <button class="regex-key" data-char="\s" title="Whitespace">\s</button>
+    <button class="regex-key" data-char="\S" title="Non-whitespace">\S</button>
+    <button class="regex-key" data-char="\b" title="Word boundary">\b</button>
+    <button class="regex-key" data-char="\B" title="Non-word boundary">\B</button>
+    <button class="regex-key" data-char="*" title="Zero or more">*</button>
+    <button class="regex-key" data-char="+" title="One or more">+</button>
+    <button class="regex-key" data-char="?" title="Zero or one">?</button>
+    <button class="regex-key" data-char="^" title="Start anchor">^</button>
+    <button class="regex-key" data-char="$" title="End anchor">$</button>
+    <button class="regex-key" data-char="(" title="Group start">(</button>
+    <button class="regex-key" data-char=")" title="Group end">)</button>
+    <button class="regex-key" data-char="." title="Any character">.</button>
+    <button class="regex-key" data-char="|" title="OR operator">|</button>
+    <button class="regex-key" data-char="[]" title="Character class">[]</button>
+    <button class="regex-key" data-char="{}" title="Quantifier">{}</button>
+    <button class="regex-key" data-char="\" title="Escape">\</button>
+    <button class="regex-key" data-char="(?=)" title="Positive lookahead">(?=)</button>
+    <button class="regex-key" data-char="(?!)" title="Negative lookahead">(?!)</button>
+    <button class="regex-key" data-char="(?<=)" title="Positive lookbehind">(?&lt;=)</button>
+    <button class="regex-key" data-char="(?<!)" title="Negative lookbehind">(?&lt;!)</button>
   </div>
 
   <!-- Main application script -->

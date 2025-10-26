@@ -6,7 +6,13 @@ document.addEventListener('DOMContentLoaded', function() {
       number: '\b\\d+\b',
       date: '\b\\d{2}/\\d{2}/\\d{4}\b',
       url: '\bhttps?:\\/\\/\\S+\b',
-      ip: '\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\b'
+      ip: '\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\b',
+      wordBoundary: '\\b',
+      nonWordBoundary: '\\B',
+      startOfString: '^',
+      endOfString: '$',
+      startOfLine: '^',
+      endOfLine: '$'
     };
 
     const sampleText = document.getElementById('sample-text');
@@ -179,6 +185,16 @@ document.addEventListener('DOMContentLoaded', function() {
         { value: 'date', text: 'Date' },
         { value: 'url', text: 'URL' },
         { value: 'ip', text: 'IP Address' },
+        { value: 'wordBoundary', text: 'Word Boundary (\\b)' },
+        { value: 'nonWordBoundary', text: 'Non-Word Boundary (\\B)' },
+        { value: 'startOfString', text: 'Start of String (^)' },
+        { value: 'endOfString', text: 'End of String ($)' },
+        { value: 'startOfLine', text: 'Start of Line (^ multiline)' },
+        { value: 'endOfLine', text: 'End of Line ($ multiline)' },
+        { value: 'positiveLookahead', text: 'Positive Lookahead (?=...)' },
+        { value: 'negativeLookahead', text: 'Negative Lookahead (?!...)' },
+        { value: 'positiveLookbehind', text: 'Positive Lookbehind (?<=...)' },
+        { value: 'negativeLookbehind', text: 'Negative Lookbehind (?<!...)' },
         { value: 'custom', text: 'Custom' },
       ];
       options.forEach(option => {
@@ -289,7 +305,21 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log(`Processing capture ${index + 1}:`, { text, type });
 
         let pattern;
-        if (type === 'literal' || type === 'custom') {
+
+        // Handle lookahead and lookbehind patterns
+        if (type === 'positiveLookahead') {
+          const innerPattern = text.match(/\\[wdsWDS]/) ? text : escapeRegex(text);
+          pattern = `(?=${innerPattern})`;
+        } else if (type === 'negativeLookahead') {
+          const innerPattern = text.match(/\\[wdsWDS]/) ? text : escapeRegex(text);
+          pattern = `(?!${innerPattern})`;
+        } else if (type === 'positiveLookbehind') {
+          const innerPattern = text.match(/\\[wdsWDS]/) ? text : escapeRegex(text);
+          pattern = `(?<=${innerPattern})`;
+        } else if (type === 'negativeLookbehind') {
+          const innerPattern = text.match(/\\[wdsWDS]/) ? text : escapeRegex(text);
+          pattern = `(?<!${innerPattern})`;
+        } else if (type === 'literal' || type === 'custom') {
           if (text.match(/\\[wdsWDS]/)) {
             pattern = text;
           } else {
